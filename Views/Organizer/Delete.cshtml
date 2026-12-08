@@ -1,0 +1,7 @@
+@model EventRecord
+@{ ViewData["Title"] = "Delete draft"; }
+<h1>Delete draft</h1>
+<p>Permanently delete <strong>@Model.Title</strong>?</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit">Delete draft</button> <a asp-action="Index">Keep draft</a>
+</form>

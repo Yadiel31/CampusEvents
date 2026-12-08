@@ -1,0 +1,17 @@
+@model IReadOnlyList<EventRegistration>
+@{ ViewData["Title"] = "My registrations"; }
+<h1>My registrations</h1>
+@if (Model.Count == 0)
+{
+    <p>You have no current registrations.</p>
+}
+@foreach (var registration in Model)
+{
+    <article>
+        <h2>@registration.Event.Title</h2>
+        <p>@registration.Event.Status · @registration.Event.StartsAt.ToOffset(TimeSpan.FromHours(-4)).ToString("MMM d, yyyy h:mm tt") AST</p>
+        <form asp-action="Cancel" asp-route-id="@registration.EventId" method="post">
+            <button type="submit">Cancel registration</button>
+        </form>
+    </article>
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Campus Events</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header><nav class="wrap" aria-label="Main navigation">
+    <a asp-controller="Events" asp-action="Index">Campus Events</a>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        @if (User.IsInRole("Participant")) { <a asp-controller="Registrations" asp-action="Index">My registrations</a> }
+        @if (User.IsInRole("Organizer") || User.IsInRole("Administrator")) { <a asp-controller="Organizer" asp-action="Index">My events</a> }
+        @if (User.IsInRole("Administrator")) { <a asp-controller="Admin" asp-action="Index">Administration</a> }
+        <form asp-controller="Account" asp-action="Logout" method="post"><button type="submit">Sign out</button></form>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login">Sign in</a>
+        <a asp-controller="Account" asp-action="Register">Create account</a>
+    }
+</nav></header>
+    <main class="wrap">@if (TempData["Notice"] is string notice) { <p role="status">@notice</p> } @RenderBody()</main>
+</body>
+</html>

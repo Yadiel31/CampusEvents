@@ -1,0 +1,14 @@
+@model CampusEvents.Controllers.EventInput
+@{ var formAction = (string)ViewData["FormAction"]!; ViewData["Title"] = formAction + " event"; }
+<h1>@ViewData["Title"]</h1>
+<form asp-action="@formAction" asp-route-id="@Model.Id" method="post">
+    <div asp-validation-summary="All" role="alert"></div>
+    <p><label asp-for="Title"></label> <input asp-for="Title" required /></p>
+    <p><label asp-for="Description"></label> <textarea asp-for="Description" required></textarea></p>
+    <p><label asp-for="Location"></label> <input asp-for="Location" required /></p>
+    <p><label asp-for="CategoryId">Category</label> <select asp-for="CategoryId" asp-items="ViewBag.Categories"><option value="">Choose a category</option></select></p>
+    <p><label asp-for="Starts">Starts (AST)</label> <input asp-for="Starts" type="datetime-local" required /></p>
+    <p><label asp-for="Ends">Ends (AST)</label> <input asp-for="Ends" type="datetime-local" required /></p>
+    <p><label asp-for="Capacity"></label> <input asp-for="Capacity" min="1" required /></p>
+    <button type="submit">Save</button> <a asp-action="Index">Back</a>
+</form>

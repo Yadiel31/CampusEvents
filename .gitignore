@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+*.user
+appsettings.Local.json
+publish/
+TestResults/
+*.mdf
+*.ldf
+*.bak
+*.publishsettings
+.env
+.env.*

@@ -1,0 +1,43 @@
+@model CatalogPage
+@{ ViewData["Title"] = "Upcoming events"; }
+<h1>Upcoming events</h1>
+<form method="get" asp-action="Index" class="filters">
+    <label>Search <input name="q" value="@Model.Query" /></label>
+    <label>Category
+        <select name="category">
+            <option value="">All categories</option>
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category" selected="@string.Equals(category, Model.Category, StringComparison.OrdinalIgnoreCase)">@category</option>
+            }
+        </select>
+    </label>
+    <button type="submit">Filter</button>
+    <a asp-action="Index">Clear</a>
+</form>
+@if (Model.Events.Count == 0)
+{
+    <p>No events matched. Try another search or category.</p>
+}
+@foreach (var entry in Model.Events)
+{
+    <article>
+        <p class="category">@entry.Category</p>
+        <h2><a asp-action="Details" asp-route-id="@entry.Id">@entry.Title</a></h2>
+        <p>@entry.StartsAt.ToOffset(TimeSpan.FromHours(-4)).ToString("MMM d, yyyy 'at' h:mm tt") AST · @entry.Location</p>
+    </article>
+}
+@if (Model.PageCount > 1)
+{
+    <nav aria-label="Event pages">
+        @if (Model.Page > 1)
+        {
+            <a asp-action="Index" asp-route-q="@Model.Query" asp-route-category="@Model.Category" asp-route-page="@(Model.Page - 1)">Previous</a>
+        }
+        <span>Page @Model.Page of @Model.PageCount</span>
+        @if (Model.Page < Model.PageCount)
+        {
+            <a asp-action="Index" asp-route-q="@Model.Query" asp-route-category="@Model.Category" asp-route-page="@(Model.Page + 1)">Next</a>
+        }
+    </nav>
+}

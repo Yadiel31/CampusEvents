@@ -1,0 +1,46 @@
+name: Deploy CEMS
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore CampusEvents.slnx
+      - run: dotnet build CampusEvents.slnx -c Release --no-restore
+      - run: dotnet test CampusEvents.slnx -c Release --no-build
+      - name: Run HTTP smoke checks
+        shell: pwsh
+        run: ./scripts/smoke.ps1 -Configuration Release
+      - run: dotnet publish CampusEvents.csproj -c Release --no-build --output publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cems-web
+          path: publish
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cems-web
+          path: publish
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          package: publish
+

@@ -1,0 +1,15 @@
+@model EventRecord
+@{ ViewData["Title"] = "Registration roster"; }
+<h1>@Model.Title: registration roster</h1>
+<p>@Model.Registrations.Count registered; @Math.Max(0, Model.Capacity - Model.Registrations.Count) seats remaining.</p>
+@if (Model.Registrations.Count == 0) { <p>No current registrations.</p> }
+else
+{
+    <ul>
+    @foreach (var registration in Model.Registrations.OrderBy(r => r.RegisteredAt))
+    {
+        <li>@registration.Participant.Email (@registration.RegisteredAt.ToOffset(TimeSpan.FromHours(-4)).ToString("g") AST)</li>
+    }
+    </ul>
+}
+<p><a asp-action="Index">Back to my events</a></p>

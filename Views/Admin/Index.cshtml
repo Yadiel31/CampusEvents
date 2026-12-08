@@ -1,0 +1,48 @@
+@model CampusEvents.Controllers.AdminPage
+@{ ViewData["Title"] = "Administration"; }
+<h1>Administration</h1>
+<section>
+<h2>Organizer access</h2>
+<form asp-action="Organizer" method="get">
+    <label>Email <input name="email" type="email" required /></label>
+    <button type="submit">Find user</button>
+</form>
+</section>
+<section>
+<h2>Categories</h2>
+<form asp-action="SaveCategory" method="post">
+    <label>New category <input name="name" maxlength="80" required /></label>
+    <button type="submit">Create</button>
+</form>
+@foreach (var item in Model.Categories)
+{
+    <article>
+        <form asp-action="SaveCategory" asp-route-id="@item.Id" method="post">
+            <label>Name <input name="name" value="@item.Name" maxlength="80" required /></label>
+            <button type="submit">Rename</button>
+        </form>
+        <form asp-action="DeleteCategory" asp-route-id="@item.Id" method="post">
+            <button type="submit">Delete @item.Name</button>
+        </form>
+    </article>
+}
+</section>
+<section>
+<h2>All events</h2>
+@foreach (var item in Model.Events)
+{
+    <article>
+        <h3><a asp-controller="Events" asp-action="Details" asp-route-id="@item.Id">@item.Title</a></h3>
+        <p>@item.Status · Organizer: @item.Organizer.Email</p>
+        @if (item.Status == EventStatus.Published)
+        {
+            <form asp-action="Cancel" asp-route-id="@item.Id" method="post"><button type="submit">Cancel event</button></form>
+        }
+    </article>
+}
+<nav aria-label="Admin event pages">
+    @if (Model.Page > 1) { <a asp-route-page="@(Model.Page - 1)">Previous</a> }
+    <span>Page @Model.Page of @Model.Pages</span>
+    @if (Model.Page < Model.Pages) { <a asp-route-page="@(Model.Page + 1)">Next</a> }
+</nav>
+</section>

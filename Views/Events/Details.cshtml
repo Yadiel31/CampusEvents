@@ -1,0 +1,27 @@
+@model EventDetailsPage
+@{
+    var entry = Model.Entry;
+    ViewData["Title"] = entry.Title;
+    var ast = TimeSpan.FromHours(-4);
+}
+<p><a asp-action="Index">Back to upcoming events</a></p>
+<h1>@entry.Title</h1>
+<p>@entry.Description</p>
+<dl>
+    <dt>Status</dt><dd>@entry.Status</dd>
+    <dt>Category</dt><dd>@entry.Category</dd>
+    <dt>Location</dt><dd>@entry.Location</dd>
+    <dt>Starts (AST)</dt><dd>@entry.StartsAt.ToOffset(ast).ToString("MMM d, yyyy h:mm tt")</dd>
+    <dt>Ends (AST)</dt><dd>@entry.EndsAt.ToOffset(ast).ToString("MMM d, yyyy h:mm tt")</dd>
+    <dt>Availability</dt><dd>@Model.Available of @entry.Capacity seats</dd>
+</dl>
+@if (Model.Registered)
+{
+    <p>You are registered. <a asp-controller="Registrations" asp-action="Index">Review your registrations</a>.</p>
+}
+else if (Model.CanRegister)
+{
+    <form asp-controller="Registrations" asp-action="Reserve" asp-route-id="@entry.Id" method="post">
+        <button type="submit">Reserve a seat</button>
+    </form>
+}
