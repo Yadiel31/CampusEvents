@@ -33,3 +33,6 @@ CI and a manually triggered Azure CD workflow are drafted under `.github/workflo
 
 Deployment URL: not yet deployed.
 
+
+## SQL verification evidence
+Windows SQL Server verification passed for account creation/signin/signout, draft access, catalogue lookups, registration and cancellation, protected organizer/admin actions and the last-seat race. The reusable integration script defaults to LocalDB; it can also use a pre-provisioned test-only SQL database named CampusEvents_Verify_ followed by 12 hex characters, with a scoped SQL login supplied privately in CEMS_TEST_SQLSERVER. Never use a production connection for this test. See RTM.MD for remaining checks.
