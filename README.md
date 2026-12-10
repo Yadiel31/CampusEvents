@@ -1,6 +1,6 @@
 # Campus Events Management System
 
-CEMS is an ASP.NET Core 10 MVC application with Razor Views, EF Core, ASP.NET Core Identity and SQL Server. It uses plain CSS. This is a local development copy; it has not been deployed or submitted.
+CEMS is an ASP.NET Core 10 MVC application with Razor Views, EF Core, ASP.NET Core Identity and SQL Server. It uses plain CSS. [Open the deployed Campus Events application](https://campus-events-cems-ave2enddfqeuh7cu.westus-01.azurewebsites.net/).
 
 ## Build and verify
 From the solution directory with .NET 10 installed:
@@ -29,10 +29,11 @@ Confirm the selected database and apply the reviewed schema separately with a mi
 Create fictional participant and organizer accounts with distinct email addresses, grant an organizer role through Administration, and create categorized future events with different capacities. Keep the organizer-only demo account separate from the administrator. See `docs/Video-checklist.md` and `RTM.MD` for the recording and verification checklist.
 
 ## Release
-CI and a manually triggered Azure CD workflow are drafted under `.github/workflows`. For Azure, provision an authorized App Service and SQL database separately, configure an OIDC credential and the four Azure variables on the protected GitHub production environment, and configure the app connection in Azure. Use least-privilege migration and runtime identities. The CD workflow does not migrate production or contain deployment credentials. Add the verified deployment URL here only once a deployment is authorized and working.
 
-Deployment URL: not yet deployed.
-
+- **Live Azure app:** [Campus Events](https://campus-events-cems-ave2enddfqeuh7cu.westus-01.azurewebsites.net/).
+- **Deployment:** Azure App Service (Linux, .NET 10). Azure SQL uses a database-scoped managed identity for runtime reads and writes; the schema was applied separately. The database pauses at the free allowance instead of billing for overages.
+- **Verified on Azure:** Anonymous catalog, categories loaded from SQL, sign-in redirect for protected content, and registration and session handling with a fictional participant.
+- **CI/CD:** GitHub Actions CI passed. The current live release was published with Azure App Service ZIP deployment. The repository's manual Azure CD workflow still requires a scoped OIDC trust and the configured Azure variables; it does not migrate the database or store credentials.
 
 ## SQL verification evidence
 Windows SQL Server verification passed for account creation/signin/signout, draft access, catalogue lookups, registration and cancellation, protected organizer/admin actions and the last-seat race. The reusable integration script defaults to LocalDB; it can also use a pre-provisioned test-only SQL database named CampusEvents_Verify_ followed by 12 hex characters, with a scoped SQL login supplied privately in CEMS_TEST_SQLSERVER. Never use a production connection for this test. See RTM.MD for remaining checks.
