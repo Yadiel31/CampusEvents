@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
@@ -25,7 +27,11 @@ jobs:
   deploy:
     needs: verify
     runs-on: ubuntu-latest
-    environment: production
+    # No GitHub environment: Azure validates the repository and main branch in the OIDC subject.
+    if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: campus-events-azure-production
+      cancel-in-progress: false
     permissions:
       contents: read
       id-token: write
